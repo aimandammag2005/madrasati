@@ -1,14 +1,14 @@
 // Prisma schema — منصة مدرستي الذكية
-// SQLite للتطوير المحلي. للإنتاج مع PostgreSQL غيّر provider إلى "postgresql".
-// جميع الجداول المرتبطة بالمدرسة تحمل schoolId لعزل بيانات كل مدرسة (Multi-tenant).
+// PostgreSQL (Supabase) عبر Prisma. جميع الجداول المرتبطة بالمدرسة تحمل schoolId لعزل بيانات كل مدرسة (Multi-tenant).
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model School {
